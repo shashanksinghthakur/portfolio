@@ -56,7 +56,7 @@
         '<img src="' + esc(c.avatar) + '" alt="">' +
         '<span>' + esc(c.name) + '<small>' + esc(c.handle_label || "@" + c.handle) + "</small><small>" + monthYear(c.window.start) + " – " + monthYear(c.window.end) + "</small></span>" +
         (cur ? icon("check") : "") + "</a>";
-    }).join("") + '<div class="menu-sep"></div><a class="company-opt menu-all" href="index.html">' + icon("grid") + "<span>All companies</span></a>";
+    }).join("") + '<div class="menu-sep"></div><a class="company-opt menu-all" href="index.html">' + icon("grid") + "<span>All brands</span></a>";
   }
   window.companyMenuHTML = companyMenuHTML;
   function renderNav() {
@@ -112,9 +112,20 @@
       ["Posts", ps.length, "doc"], ["Views", sum(ps, "views"), "views"], ["Likes", sum(ps, "likes"), "like"],
       ["Reposts", sum(ps, "reposts"), "repost"], ["Replies", sum(ps, "replies"), "reply"]
     ];
-    $("#stats").innerHTML = stats.map(function (s) {
+    var html = stats.map(function (s) {
       return '<div class="stat"><dt>' + icon(s[2]) + s[0] + '</dt><dd class="num">' + full(s[1]) + "</dd></div>";
-    }).join("");
+    });
+    var cm = co.community;
+    if (cm && typeof cm.members === "number") {
+      html.push('<a class="stat stat-comm" href="' + esc(cm.url) + '" target="_blank" rel="noopener" title="' + esc(cm.name) +
+        (cm.as_of ? " · members as of " + fmtDate(cm.as_of) : "") + '"><dt>' + icon("users") + "X Community</dt>" +
+        '<dd class="num"><span class="from">0</span><span class="to-arrow" aria-label="to"> → </span>' + full(cm.members) + "</dd></a>");
+    }
+    var st = $("#stats");
+    st.innerHTML = html.join("");
+    st.style.setProperty("--n", html.length);
+    st.classList.toggle("even", html.length % 2 === 0);
+    st.classList.toggle("dense", html.length > 5);
     $("#foot-note").textContent = "Public X metrics for @" + co.handle + " (views are impressions), collected " + fmtDate(co.collected) + ".";
   }
 
@@ -343,7 +354,7 @@
         ((showVals || i === imax) && v ? '<text class="val" x="' + (x + bw / 2) + '" y="' + (y - 8) + '" text-anchor="middle">' + compact(v) + "</text>" : "") +
         (i % every === 0 ? '<text class="lbl" x="' + (x + bw / 2) + '" y="' + (H - 8) + '" text-anchor="middle">' + mo + (every > 1 || mo === "Jan" || i === 0 ? " ’" + yr : "") + "</text>" : "") + "</g>";
     }).join("");
-    $("#month-chart").innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Monthly views"><defs><linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5dfc6e"/><stop offset="1" stop-color="#1f9d36" stop-opacity=".75"/></linearGradient></defs>' + g + bars + "</svg>";
+    $("#month-chart").innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Monthly views"><defs><linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f26f7c"/><stop offset="1" stop-color="#b44a5c" stop-opacity=".75"/></linearGradient></defs>' + g + bars + "</svg>";
     $("#month-sub").textContent = (state.campaign === "all" ? "All campaigns" : campaign(state.campaign).label) + " · " + full(sum(list, "views")) + " views";
 
     var rows = state.company.campaigns.map(function (c) { return { c: c, v: sum(postsFor(c.id), "views") }; }).sort(function (a, b) { return b.v - a.v; });

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Data-driven builder for the multi-company X campaign portfolio.
+"""Data-driven builder for the multi-company Growth Portfolio (X).
 
 Sources : /workspace/<company>/portfolio.json (+ media/, media/video/), templates in this folder.
 Output  : /workspace/portfolio-site/  (index.html landing + <company>.html pages)
-Edit COMPANIES below to add a company; edit communities.json to fill the Communities section.
+Edit COMPANIES below to add a company; edit HIGHLIGHTS to change the cross-company landing sections.
 """
 import json, html, re, shutil
 from pathlib import Path
@@ -21,6 +21,10 @@ COMPANIES = [
         "avatar": "media/avatar_covalent.jpg", "banner": "media/banner.jpg",
         "followers": ("profile.json", "followers_count", "metrics_as_of"),
         "top5": False, "covalent_extras": True,
+        # X Community member count from the X API community lookup (get_communities_by_id), 2026-11-27.
+        # The community link appears in a Covalent post, so it is the brand's own community.
+        "community": {"id": "1958201715334975861", "name": "Covalent Twitter Community", "members": 2232,
+                      "url": "https://x.com/i/communities/1958201715334975861", "as_of": "2026-11-27"},
         "campaigns": [
             ("speedrun", "SpeedRun", "SpeedRun"),
             ("wallchain", "Wallchain", "Wallchain"),
@@ -61,6 +65,9 @@ COMPANIES = [
         "followers": ("portfolio.json", "company.followers_count", None),
         "followers_as_of": "2026-11-27",
         "top5": True,
+        # X Community linked 7 times from Avitus posts; member count from the X API community search, 2026-11-27.
+        "community": {"id": "1931408419195584923", "name": "WAGMI with waggers", "members": 358,
+                      "url": "https://x.com/i/communities/1931408419195584923", "as_of": "2026-11-27"},
         "campaigns": [
             ("perp_dex_numbers", "Perp DEX numbers", "Perp DEX numbers"),
             ("rebrand", "Rebranding", "Rebranding: The Casino Chain"),
@@ -306,6 +313,7 @@ class Builder:
             "followers": followers if isinstance(followers, int) else None,
             "followers_as_of": (f_asof or "")[:10] or None,
             "campaigns": camps, "posts": posts, "stats": stats,
+            "community": cfg.get("community"),
         }
         return company
 
@@ -387,6 +395,107 @@ def jsdump(name, obj):
     return f"window.{name} = " + json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + ";\n"
 
 
+# ---------------------------------------------------------------- cross-company highlights (landing)
+# Every number below is quoted from the linked post; nothing is computed or estimated.
+HIGHLIGHTS = {
+    "films": [  # rebrand & creative films, ranked by views (two per brand max, so every brand shows)
+        ("gpunet", "1881978024490602642", "The GRID film"),
+        ("gpunet", "1828085152053858337", "GPUNET turns Planetary"),
+        ("avitus", "1948085619760185466", "Avitus Casino teaser"),
+        ("avitus", "1953139046223651072", "From perp DEX to Casino Chain"),
+        ("covalent", "2055000388198367461", "Burned down. Rebuilt from zero."),
+    ],
+    "stories": [
+        {"company": "covalent", "title": "SpeedRun", "tagline": "From a one-line provocation to a live Prompt-to-Earn platform on Base.",
+         "chapters": [
+             ("covalent", "1962428979333521831", "The seed", "Plant the idea before the product: slow infra kills products. Just speed run the chain."),
+             ("covalent", "1969093779228672265", "The tease", "Name the enemy. The old system is collapsing, and something is coming very soon."),
+             ("covalent", "1970201105553596469", "The reveal", "Creation is the new résumé. SpeedRun arrives as the answer to the problem we set up."),
+             ("covalent", "1984002522751889787", "Launch", "Out of beta and live, only on Base."),
+             ("covalent", "1985831674991767703", "The proof", "Over 1000 onchain apps vibe-coded in less than a week."),
+         ]},
+        {"company": "avitus", "title": "The Portal", "tagline": "A meme, a waitlist, a launch: building a world before opening the door.",
+         "chapters": [
+             ("avitus", "1922419082990596252", "The whisper", "A meme drops the name before anyone knows what it is."),
+             ("avitus", "1923417593207243109", "The door opens", "The waitlist goes live as the beginning of a new era."),
+             ("avitus", "1924858934600573112", "The rush", "100,000+ waggers locked in, four days after the waitlist opened."),
+             ("avitus", "1929923573277438129", "Launch", "We're live. The Portal is open, with double rewards for 48 hours."),
+             ("avitus", "1934751593242513497", "The proof", "105K+ verified users in about 15 days."),
+         ]},
+    ],
+    "money": [  # fundraising + revenue (max 3)
+        {"company": "gpunet", "post": "1876191298497224814", "value": "10M", "label": "in revenue, 500K in profit",
+         "quote": "we have cracked 10M in revenue, 500k in profits and over 2000 dau on our dapp & nodes"},
+        {"company": "gpunet", "post": "1778015013917098381", "value": "$5.25M", "label": "Series A backing announced",
+         "quote": "We are proud to announce our backing of $5.25M as part of our Series-A raise!"},
+        {"company": "covalent", "post": "1975613169449246779", "value": "8.4M CXT", "label": "bought back, with 95%+ paid API usage",
+         "quote": "8.4M CXT bought back from the open market to date • 17.5B+ API calls processed overall, with 95%+ paid usage across 150+ chains"},
+    ],
+    "product": [  # product numbers
+        {"company": "avitus", "post": "1934751593242513497", "value": "105K+", "label": "Portal verified users", "quote": "105K+ Verified Users"},
+        {"company": "avitus", "post": "1924858934600573112", "value": "100,000+", "label": "waitlist signups (waggers)", "quote": "100,000+ waggers locked in."},
+        {"company": "avitus", "post": "1923775062966149483", "value": "47,000+", "label": "on the waitlist in under a day", "quote": "Not even a day in, and already 47,000+ on board."},
+        {"company": "gpunet", "post": "1876191298497224814", "value": "2,000+", "label": "daily active users (dapp & nodes)", "quote": "over 2000 dau on our dapp & nodes"},
+        {"company": "gpunet", "post": "1776267945112387891", "value": "3:45", "label": "minutes to sell out the node sale", "quote": "selling out in mere 3:45 mins"},
+        {"company": "gpunet", "post": "1883805001593806906", "value": "191,000", "label": "whitelists for 14,400 Barrels", "quote": "GUYS. WE GOT 191,000 WLs! For an auction of 14,400 BARRELS!!"},
+        {"company": "covalent", "post": "1985831674991767703", "value": "1000+", "label": "onchain apps built in under a week", "quote": "In less than a week, Over 1000 onchain apps have been vibe-coded"},
+        {"company": "avitus", "post": "1861034156056010942", "value": "$61.5M+", "label": "total value locked", "quote": "$61.5M+ Total Value Locked"},
+        {"company": "covalent", "post": "1975613169449246779", "value": "17.5B+", "label": "API calls processed", "quote": "17.5B+ API calls processed overall"},
+    ],
+    "ugc": [  # UGC & community campaigns
+        {"company": "avitus", "post": "1861034156056010942", "title": "Galxe quests",
+         "nums": [("3.6M+", "Galxe participants"), ("264K+", "Discord members")]},
+        {"company": "gpunet", "post": "1841210023843938551", "title": "Zealy Rebranding Sprint",
+         "nums": [("14,500+", "participants"), ("3k+", "followers"), ("20%+", "Discord growth")]},
+        {"company": "avitus", "post": "1957497126893810124", "title": "Avitus Utopia arena",
+         "nums": [("432", "players for 120 slots"), ("188k", "live stream views"), ("1.25k", "peak concurrent viewers")]},
+        {"company": "avitus", "post": "1934751593242513497", "title": "Portal WAGs",
+         "nums": [("2k+", "WAGs created by waggers"), ("12.5K+", "Crash players"), ("95k+", "bets placed")]},
+        {"company": "covalent", "post": "1990615284865175931", "title": "SpeedRun builders",
+         "nums": [("~21", "apps on average from the top ~60 builders"), ("80", "seats in the first Prompt Alchemists cohort")]},
+        {"company": "covalent", "post": "1981503328132747444", "title": "Wallchain × Covalent",
+         "nums": [("Top 300", "leaderboard ranks paid in $CXT (Epoch 2)")]},
+    ],
+}
+
+
+def build_highlights(companies):
+    byc = {c["id"]: c for c in companies}
+    idx = {}
+    for c in companies:
+        for p in c["posts"]:
+            idx.setdefault((c["id"], p["id"]), p)
+
+    def co(cid):
+        c = byc[cid]
+        return {"id": cid, "name": c["name"], "avatar": c["avatar"], "href": c["href"], "handle": c["handle"]}
+
+    def post(cid, pid):
+        p = idx.get((cid, pid))
+        assert p, ("highlight post missing from build", cid, pid)
+        m0 = (p.get("media") or [None])[0]
+        med = {k: m0[k] for k in ("t", "src", "w", "h", "video") if m0 and k in m0} if m0 else None
+        return {"id": pid, "url": p["url"], "at": (p.get("at") or "")[:10], "plain": p.get("plain") or "",
+                "m": p["m"], "media": med, "co": co(cid)}
+
+    out = {"films": [], "stories": [], "money": [], "product": [], "ugc": []}
+    for cid, pid, title in HIGHLIGHTS["films"]:
+        out["films"].append(post(cid, pid) | {"title": title})
+    out["films"].sort(key=lambda x: -(x["m"].get("views") or 0))
+    for st in HIGHLIGHTS["stories"]:
+        out["stories"].append({"co": co(st["company"]), "title": st["title"], "tagline": st["tagline"],
+                               "chapters": [post(cid, pid) | {"label": lab, "beat": beat}
+                                            for cid, pid, lab, beat in st["chapters"]]})
+    for key in ("money", "product", "ugc"):
+        for it in HIGHLIGHTS[key]:
+            p = post(it["company"], it["post"])
+            o = {k: v for k, v in it.items() if k not in ("company", "post")} | {"post": p}
+            if "nums" in o:
+                o["nums"] = [list(n) for n in o["nums"]]
+            out[key].append(o)
+    return out
+
+
 # ---------------------------------------------------------------- main
 def main():
     for sub in ("css", "js", "data", "fonts", "media"):
@@ -400,25 +509,29 @@ def main():
     for c in companies:
         t = totals(c)
         directory.append({k: c[k] for k in ("id", "name", "handle", "handle_label", "profile", "avatar",
-                                              "banner", "href", "window", "followers", "followers_as_of")}
+                                              "banner", "href", "window", "followers", "followers_as_of", "community")}
                          | {"totals": t, "campaigns": len(c["campaigns"])})
-    comm = json.loads((SRC / "communities.json").read_text(encoding="utf-8"))
 
     tpl = (SRC / "company.html").read_text(encoding="utf-8")
     for c in companies:
         payload = {"companies": [c], "directory": directory}
         (OUT / "data" / f"{c['id']}.js").write_text(jsdump("PORTFOLIO", payload), encoding="utf-8")
-        page = tpl.replace("{{TITLE}}", html.escape(f"Campaign Portfolio · {c['name']} on X")) \
-                  .replace("{{DESC}}", html.escape(f"X campaign portfolio: {c['name']} ({c['handle_label']})")) \
+        page = tpl.replace("{{TITLE}}", html.escape(f"Growth Portfolio · {c['name']} on X")) \
+                  .replace("{{DESC}}", html.escape(f"Growth Portfolio: {c['name']} on X ({c['handle_label']})")) \
                   .replace("{{DATA}}", f"data/{c['id']}.js")
         (OUT / c["href"]).write_text(page, encoding="utf-8")
         t = totals(c)
         print(c["id"], t, "campaigns", len(c["campaigns"]), "followers", c["followers"], c["followers_as_of"])
 
     (OUT / "data" / "directory.js").write_text(jsdump("DIRECTORY", directory), encoding="utf-8")
-    (OUT / "data" / "communities.js").write_text(
-        "/* Communities: fill name/platform/url/stats per company, or edit communities.json and rebuild. */\n"
-        + jsdump("COMMUNITIES", comm["communities"]), encoding="utf-8")
+    (OUT / "data" / "highlights.js").write_text(jsdump("HIGHLIGHTS", build_highlights(companies)), encoding="utf-8")
+    stale = OUT / "data" / "communities.js"
+    if stale.exists():
+        stale.unlink()
+    (OUT / "icons").mkdir(exist_ok=True)
+    for f in (SRC / "icons").iterdir():
+        shutil.copy(f, OUT / "icons" / f.name)
+    shutil.copy(SRC / "icons" / "favicon.ico", OUT / "favicon.ico")
     shutil.copy(SRC / "index.html", OUT / "index.html")
     shutil.copy(SRC / "site.css", OUT / "css" / "site.css")
     shutil.copy(SRC / "app.js", OUT / "js" / "app.js")

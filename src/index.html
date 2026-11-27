@@ -3,9 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Campaign Portfolio · X campaigns</title>
-<meta name="description" content="X campaign portfolio across Covalent, GPUNET and Avitus.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27%235dfc6e%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%2309090a%27/%3E%3C/svg%3E">
+<title>Growth Portfolio · Brands grown on X</title>
+<meta name="description" content="Growth Portfolio: rebrands, product launches, revenue, product and UGC numbers from brands grown on X: Covalent, GPUNET and Avitus.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#09090a">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -36,25 +41,28 @@
 
 <header class="nav" id="nav">
   <div class="nav-row container">
-    <a class="brand" href="index.html" aria-label="Campaign Portfolio home">
+    <a class="brand" href="index.html" aria-label="Growth Portfolio home">
       <span class="brand-mark" aria-hidden="true"></span>
-      <span class="brand-name">Campaign Portfolio</span>
+      <span class="brand-name">Growth Portfolio</span>
     </a>
     <span class="nav-sep" aria-hidden="true">/</span>
     <div class="company" id="company">
       <button class="company-btn" id="company-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
         <svg class="ico" style="color:var(--muted)"><use href="#i-grid"/></svg>
-        <span id="company-name">All companies</span>
+        <span id="company-name">All brands</span>
         <svg class="ico chev"><use href="#i-chev"/></svg>
       </button>
       <div class="company-menu" id="company-menu" role="listbox" hidden></div>
     </div>
-    <a class="nav-link nav-comm" href="#communities"><svg class="ico"><use href="#i-users"/></svg><span>Communities</span></a>
   </div>
   <nav class="tabs-row container" aria-label="Sections">
     <div class="tabs" id="tabs" role="tablist">
-      <a class="tab" href="#companies" data-s="companies" aria-selected="true">Companies<span class="cnt" id="cnt-co"></span></a>
-      <a class="tab" href="#communities" data-s="communities" aria-selected="false">Communities<span class="cnt" id="cnt-comm"></span></a>
+      <a class="tab" href="#brands" data-s="brands" aria-selected="true">Brands<span class="cnt" id="cnt-co"></span></a>
+      <a class="tab" href="#films" data-s="films" aria-selected="false"><svg class="ico spark" aria-hidden="true"><use href="#i-spark"/></svg>Rebrand films</a>
+      <a class="tab" href="#launches" data-s="launches" aria-selected="false">Launch stories</a>
+      <a class="tab" href="#money" data-s="money" aria-selected="false">Revenue &amp; funding</a>
+      <a class="tab" href="#product" data-s="product" aria-selected="false">Product numbers</a>
+      <a class="tab" href="#ugc" data-s="ugc" aria-selected="false">UGC campaigns</a>
     </div>
   </nav>
 </header>
@@ -64,31 +72,86 @@
     <div class="container hero-inner">
       <div class="hero-id">
         <div>
-          <p class="eyebrow" id="hero-eyebrow"></p>
-          <h1 class="hero-title">X campaign <em>portfolio</em></h1>
+          <p class="eyebrow">Brand · GTM · Community growth on X</p>
+          <h1 class="hero-title">X growth <em>portfolio</em></h1>
         </div>
       </div>
       <dl class="stats" id="stats"></dl>
     </div>
   </section>
 
-  <section class="land-sec" id="companies" aria-labelledby="co-title">
+  <section class="land-sec" id="brands" aria-labelledby="co-title">
     <div class="container">
       <div class="sec-head">
-        <p class="eyebrow">Companies</p>
-        <h2 class="sec-title" id="co-title">Choose a company</h2>
+        <p class="eyebrow">Selected work</p>
+        <h2 class="sec-title" id="co-title">Brands I’ve grown</h2>
       </div>
       <div class="co-grid" id="co-grid"></div>
     </div>
   </section>
 
-  <section class="land-sec" id="communities" aria-labelledby="comm-title">
+  <section class="land-sec" id="films" aria-labelledby="films-title">
     <div class="container">
-      <div class="sec-head">
-        <p class="eyebrow">Communities</p>
-        <h2 class="sec-title" id="comm-title">Community pages</h2>
+      <div class="sec-head sec-split">
+        <div>
+          <p class="eyebrow">Creative work</p>
+          <h2 class="sec-title" id="films-title">Top 5 rebrand <em>films</em></h2>
+        </div>
+        <p class="sec-sub">Ranked by views. Playing muted; tap a film for sound.</p>
       </div>
-      <div class="comm-grid" id="comm-grid"></div>
+      <div class="films" id="films-grid"></div>
+    </div>
+  </section>
+
+  <section class="land-sec" id="launches" aria-labelledby="launch-title">
+    <div class="container">
+      <div class="sec-head sec-split">
+        <div>
+          <p class="eyebrow">Product launch &amp; GTM</p>
+          <h2 class="sec-title" id="launch-title">Launch <em>stories</em></h2>
+        </div>
+        <p class="sec-sub">Each launch told as a story: the seed, the tease, the reveal, the launch and the proof, post by post.</p>
+      </div>
+      <div class="stories" id="stories"></div>
+    </div>
+  </section>
+
+  <section class="land-sec" id="money" aria-labelledby="money-title">
+    <div class="container">
+      <div class="sec-head sec-split">
+        <div>
+          <p class="eyebrow">Revenue &amp; fundraising</p>
+          <h2 class="sec-title" id="money-title">Numbers that <em>raised the bar</em></h2>
+        </div>
+        <p class="sec-sub">Quoted from the brand’s own post. Tap a card to open it on X.</p>
+      </div>
+      <div class="money" id="money-grid"></div>
+    </div>
+  </section>
+
+  <section class="land-sec" id="product" aria-labelledby="product-title">
+    <div class="container">
+      <div class="sec-head sec-split">
+        <div>
+          <p class="eyebrow">Product numbers</p>
+          <h2 class="sec-title" id="product-title">Waitlists, users &amp; <em>usage</em></h2>
+        </div>
+        <p class="sec-sub">Every figure links to the post it comes from.</p>
+      </div>
+      <div class="pnums" id="product-grid"></div>
+    </div>
+  </section>
+
+  <section class="land-sec" id="ugc" aria-labelledby="ugc-title">
+    <div class="container">
+      <div class="sec-head sec-split">
+        <div>
+          <p class="eyebrow">UGC &amp; community campaigns</p>
+          <h2 class="sec-title" id="ugc-title">Campaigns the <em>community</em> built</h2>
+        </div>
+        <p class="sec-sub">Participation numbers as each brand reported them.</p>
+      </div>
+      <div class="ugc" id="ugc-grid"></div>
     </div>
   </section>
 </main>
@@ -101,7 +164,7 @@
 </footer>
 
 <script src="data/directory.js"></script>
-<script src="data/communities.js"></script>
+<script src="data/highlights.js"></script>
 <script src="js/landing.js"></script>
 </body>
 </html>
