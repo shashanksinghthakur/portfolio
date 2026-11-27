@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27%235dfc6e%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%2309090a%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-reply" viewBox="0 0 24 24"><path d="M1.75 10c0-4.42 3.58-8 8-8h4.37c4.48 0 8.13 3.64 8.13 8.13 0 2.96-1.6 5.68-4.2 7.11L10 21.66V18.1h-.07C5.45 18.2 1.75 14.6 1.75 10zm8-6c-3.32 0-6 2.69-6 6 0 3.37 2.77 6.08 6.14 6.01l.35-.01H12v2.25l5.08-2.82A6.12 6.12 0 0 0 20.25 10.13C20.25 6.74 17.5 4 14.12 4H9.75z" fill="currentColor"/></symbol>
+    <symbol id="i-repost" viewBox="0 0 24 24"><path d="M4.5 3.88l4.43 4.14-1.37 1.46L5.5 7.55V16c0 1.1.9 2 2 2H13v2H7.5c-2.21 0-4-1.79-4-4V7.55L1.44 9.48.07 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.21 0 4 1.79 4 4v8.45l2.06-1.93 1.37 1.46-4.43 4.14-4.43-4.14 1.37-1.46 2.06 1.93V8c0-1.1-.9-2-2-2z" fill="currentColor"/></symbol>
+    <symbol id="i-like" viewBox="0 0 24 24"><path d="M16.7 4.04c-1.73-.04-3.4.86-4.7 2.6-1.3-1.74-2.97-2.64-4.7-2.6C4.4 4.1 2 6.62 2 9.8c0 2.22 1.18 4.27 3.07 6.13 1.85 1.83 4.33 3.47 6.48 4.87l.45.29.45-.29c2.15-1.4 4.63-3.04 6.48-4.87C20.82 14.07 22 12.02 22 9.8c0-3.18-2.4-5.7-5.3-5.76zm2.83 10.47c-1.65 1.63-3.9 3.15-5.97 4.5L12 18.73l-.56-.36c-2.07-1.35-4.32-2.87-5.97-4.5C3.98 13.03 3.2 11.4 3.2 9.8c0-2.46 1.79-4.5 4.13-4.56 1.53-.04 3.04.95 4.17 2.88l.5.86.5-.86c1.13-1.93 2.64-2.92 4.17-2.88 2.34.06 4.13 2.1 4.13 4.56 0 1.6-.78 3.23-2.27 4.71z" fill="currentColor"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M4 4.5C4 3.12 5.12 2 6.5 2h11C18.88 2 20 3.12 20 4.5v18.44l-8-5.71-8 5.71V4.5zM6.5 4c-.28 0-.5.22-.5.5v14.56l6-4.29 6 4.29V4.5c0-.28-.22-.5-.5-.5h-11z" fill="currentColor"/></symbol>
+    <symbol id="i-views" viewBox="0 0 24 24"><path d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z" fill="currentColor"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43z" fill="currentColor"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z M14 3v5h5 M10 13h6 M10 17h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sound-off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z M17 9l4 6 M21 9l-4 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sound-on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z M17 8.5a5 5 0 0 1 0 7 M19.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1 M16 3.5a4 4 0 0 1 0 7.5 M22 21v-1a6 6 0 0 0-4-5.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2z" fill="currentColor"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z M5 11a7 7 0 0 0 14 0 M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="nav-row container">
+    <a class="brand" href="index.html" aria-label="Campaign Portfolio: all companies">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Campaign Portfolio</span>
+    </a>
+    <span class="nav-sep" aria-hidden="true">/</span>
+    <div class="company" id="company">
+      <button class="company-btn" id="company-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+        <img class="company-av" id="company-av" alt="" width="22" height="22">
+        <span id="company-name">Company</span>
+        <svg class="ico chev"><use href="#i-chev"/></svg>
+      </button>
+      <div class="company-menu" id="company-menu" role="listbox" hidden></div>
+    </div>
+    <a class="nav-link nav-comm" href="index.html#communities"><svg class="ico"><use href="#i-users"/></svg><span>Communities</span></a>
+    <a class="nav-link" id="profile-link" href="#" target="_blank" rel="noopener">
+      <svg class="ico"><use href="#i-x"/></svg><span id="profile-handle"></span>
+    </a>
+  </div>
+  <nav class="tabs-row container" aria-label="Campaigns">
+    <div class="tabs" id="tabs" role="tablist"></div>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-id">
+        <img class="hero-av" id="hero-av" alt="" width="64" height="64">
+        <div>
+          <p class="eyebrow" id="hero-eyebrow"></p>
+          <h1 class="hero-title" id="hero-title"></h1>
+        </div>
+      </div>
+      <dl class="stats" id="stats"></dl>
+    </div>
+  </section>
+
+  <section class="section showcase" id="showcase" aria-labelledby="sc-title">
+    <div class="container">
+      <div class="sec-head center">
+        <p class="eyebrow">Top posts</p>
+        <h2 class="sec-title" id="sc-title">Highest-traction moments</h2>
+      </div>
+      <div class="pills" id="pills" role="tablist" aria-label="Filter top posts"></div>
+    </div>
+    <div class="cf" id="cf" tabindex="0" aria-roledescription="carousel" aria-label="Top posts">
+      <div class="cf-track" id="cf-track"></div>
+    </div>
+    <div class="cf-controls">
+      <button class="cf-btn" id="cf-prev" type="button" aria-label="Previous post"><svg class="ico"><use href="#i-left"/></svg></button>
+      <span class="cf-count" id="cf-count" aria-live="polite"></span>
+      <button class="cf-btn" id="cf-next" type="button" aria-label="Next post"><svg class="ico"><use href="#i-right"/></svg></button>
+    </div>
+  </section>
+
+  <section class="section traction" id="traction" aria-labelledby="tr-title">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">Traction</p>
+        <h2 class="sec-title" id="tr-title">Views over time</h2>
+      </div>
+      <div class="charts">
+        <figure class="panel chart-month">
+          <figcaption class="panel-head"><span>Monthly views</span><span class="panel-sub" id="month-sub"></span></figcaption>
+          <div class="month-chart" id="month-chart"></div>
+        </figure>
+        <figure class="panel chart-camp">
+          <figcaption class="panel-head"><span>Views by campaign</span><span class="panel-sub">featured posts</span></figcaption>
+          <div class="camp-chart" id="camp-chart"></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section feed-sec" id="feed" aria-labelledby="feed-title">
+    <div class="feed-col">
+      <div class="sec-head">
+        <p class="eyebrow">The feed</p>
+        <h2 class="sec-title" id="feed-title">Every post, in full</h2>
+      </div>
+      <div class="toolbar" id="toolbar">
+        <span class="toolbar-count" id="feed-count"></span>
+        <div class="seg" role="radiogroup" aria-label="Sort posts">
+          <button type="button" class="seg-btn" data-sort="chrono" role="radio">Chronological</button>
+          <button type="button" class="seg-btn" data-sort="views" role="radio">Most viewed</button>
+        </div>
+      </div>
+      <div id="feed-list"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container foot-inner">
+    <span id="foot-note"></span>
+    <a href="#top" class="foot-top">Back to top</a>
+  </div>
+</footer>
+
+<script src="{{DATA}}"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
