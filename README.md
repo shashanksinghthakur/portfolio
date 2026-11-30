@@ -29,3 +29,8 @@ GitHub Pages publishes from the `main` branch root. The site usually updates wit
 ## Custom domain
 
 Point a CNAME record for host `portfolio` on `wolfitis.xyz` at `shashanksinghthakur.github.io`. HTTPS can be enforced in the repo's Pages settings after the DNS record has propagated.
+
+## Analytics
+
+PostHog (US cloud) is loaded on every page by `src/build.py` (`POSTHOG_SNIPPET`): pageviews, page leave (time on page and scroll depth), autocapture clicks, heatmaps and session replay with inputs masked. `src/analytics.js` adds a few named events: `brand_card_clicked`, `highlight_section_viewed`, `carousel_slide_viewed`, `video_played`, `outbound_x_click` and `filter_used`. The key is PostHog's public client-side project key. Analytics only loads over http(s), so a local `file://` copy makes no network calls.
+

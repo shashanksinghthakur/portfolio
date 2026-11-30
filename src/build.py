@@ -496,6 +496,40 @@ def build_highlights(companies):
     return out
 
 
+
+# ---------------------------------------------------------------- analytics (PostHog, US cloud)
+# Public client-side project key (phc_...), meant to live in site code. Loads only over http(s), so the
+# offline / file:// copy stays network-free.
+POSTHOG_KEY = "phc_LyDGtUmo9xPp6j0qmc5cGsH6fttG57pVofV1FdFwHfV"
+POSTHOG_HOST = "https://us.i.posthog.com"
+POSTHOG_UI = "https://us.posthog.com"
+POSTHOG_SNIPPET = """<script>
+if (/^https?:$/.test(location.protocol)) {
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init("%(key)s", {
+  api_host: "%(host)s",
+  ui_host: "%(ui)s",
+  person_profiles: "always",
+  autocapture: true,
+  capture_pageview: true,
+  capture_pageleave: true,
+  enable_heatmaps: true,
+  disable_session_recording: false,
+  session_recording: { maskAllInputs: true }
+});
+posthog.register({ site: "growth-portfolio", page_brand: "%(brand)s" });
+}
+</script>
+<script src="js/analytics.js" defer></script>
+"""
+
+
+def with_analytics(page_html, brand):
+    assert "</head>" in page_html and "posthog.init" not in page_html
+    snip = POSTHOG_SNIPPET % {"key": POSTHOG_KEY, "host": POSTHOG_HOST, "ui": POSTHOG_UI, "brand": brand}
+    return page_html.replace("</head>", snip + "</head>", 1)
+
+
 # ---------------------------------------------------------------- main
 def main():
     for sub in ("css", "js", "data", "fonts", "media"):
@@ -519,7 +553,7 @@ def main():
         page = tpl.replace("{{TITLE}}", html.escape(f"Growth Portfolio · {c['name']} on X")) \
                   .replace("{{DESC}}", html.escape(f"Growth Portfolio: {c['name']} on X ({c['handle_label']})")) \
                   .replace("{{DATA}}", f"data/{c['id']}.js")
-        (OUT / c["href"]).write_text(page, encoding="utf-8")
+        (OUT / c["href"]).write_text(with_analytics(page, c["id"]), encoding="utf-8")
         t = totals(c)
         print(c["id"], t, "campaigns", len(c["campaigns"]), "followers", c["followers"], c["followers_as_of"])
 
@@ -532,7 +566,9 @@ def main():
     for f in (SRC / "icons").iterdir():
         shutil.copy(f, OUT / "icons" / f.name)
     shutil.copy(SRC / "icons" / "favicon.ico", OUT / "favicon.ico")
-    shutil.copy(SRC / "index.html", OUT / "index.html")
+    (OUT / "index.html").write_text(with_analytics((SRC / "index.html").read_text(encoding="utf-8"), "landing"),
+                                    encoding="utf-8")
+    shutil.copy(SRC / "analytics.js", OUT / "js" / "analytics.js")
     shutil.copy(SRC / "site.css", OUT / "css" / "site.css")
     shutil.copy(SRC / "app.js", OUT / "js" / "app.js")
     shutil.copy(SRC / "landing.js", OUT / "js" / "landing.js")

@@ -456,9 +456,13 @@
     });
     $("#cf-count").innerHTML = N ? "<b>" + (cf.active + 1) + "</b> / " + N : "";
   }
-  function go(delta) {
+  function slideEvent(how) {
+    var p = cf.list[cf.active];
+    try { document.dispatchEvent(new CustomEvent("pf:slide", { detail: { id: p && p.id, index: cf.active + 1, campaign: state.campaign, how: how } })); } catch (e) {}
+  }
+  function go(delta, how) {
     var N = cf.list.length; if (!N) return;
-    cf.active = (cf.active + delta + N) % N; layoutCarousel();
+    cf.active = (cf.active + delta + N) % N; layoutCarousel(); slideEvent(how || "button");
   }
   function jumpToPost(id) {
     var el = document.getElementById("p-" + id);
@@ -476,8 +480,8 @@
     $("#cf-next").addEventListener("click", function () { go(1); });
     var box = $("#cf");
     box.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowLeft") { go(-1); e.preventDefault(); }
-      if (e.key === "ArrowRight") { go(1); e.preventDefault(); }
+      if (e.key === "ArrowLeft") { go(-1, "key"); e.preventDefault(); }
+      if (e.key === "ArrowRight") { go(1, "key"); e.preventDefault(); }
     });
     var sx = null, sy = 0, moved = false;
     box.addEventListener("pointerdown", function (e) { sx = e.clientX; sy = e.clientY; moved = false; });
@@ -485,7 +489,7 @@
     box.addEventListener("pointerup", function (e) {
       if (sx === null) return;
       var dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { go(dx < 0 ? 1 : -1); }
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { go(dx < 0 ? 1 : -1, "swipe"); }
     });
     box.addEventListener("pointercancel", function () { sx = null; });
     box.addEventListener("click", function (e) {
@@ -498,7 +502,7 @@
       }
       var card = e.target.closest(".cf-card"); if (!card) return;
       var i = +card.dataset.i;
-      if (i !== cf.active) { cf.active = i; layoutCarousel(); }
+      if (i !== cf.active) { cf.active = i; layoutCarousel(); slideEvent("card"); }
       else jumpToPost(card.dataset.id);
     });
     $("#pills").addEventListener("click", function (e) {

@@ -63,7 +63,7 @@
       var media = m.video
         ? '<video src="' + esc(m.video) + '"' + (m.src ? ' poster="' + esc(m.src) + '"' : "") + ' muted loop playsinline autoplay preload="metadata" aria-label="' + esc(f.title) + '"></video>'
         : (m.src ? '<img src="' + esc(m.src) + '" alt="" loading="lazy">' : "");
-      return '<figure class="film' + (i === 0 ? " is-lead" : "") + '"><div class="film-media">' + media +
+      return '<figure class="film' + (i === 0 ? " is-lead" : "") + '" data-id="' + esc(f.id) + '" data-brand="' + esc(f.co.id) + '"><div class="film-media">' + media +
         '<span class="film-rank num">#' + (i + 1) + "</span>" +
         '<button class="film-sound" type="button" aria-label="Turn sound on">' + icon("sound-off") + "</button></div>" +
         '<figcaption><div class="film-top">' + coChip(f.co) + '<span class="film-date">' + fmtDate(f.at) + "</span></div>" +
