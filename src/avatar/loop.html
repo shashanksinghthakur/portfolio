@@ -3,15 +3,13 @@ html,body{margin:0;background:#09090a}
 .c{position:relative;width:512px;height:512px;overflow:hidden;background:radial-gradient(60% 60% at 50% 45%,#16121a 0%,#09090a 70%)}
 .ring{position:absolute;left:50%;top:50%;width:404px;height:404px;margin:-202px 0 0 -202px;border-radius:50%;
  background:conic-gradient(from 0deg,#f26f7c,#e89466,#f3d563,#32e3d8,#f26f7c);
- -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));animation:spin 4s linear infinite}
+ -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));animation:spin 6s linear infinite}
 .track{position:absolute;left:50%;top:50%;width:404px;height:404px;margin:-202px 0 0 -202px;border-radius:50%;box-shadow:0 0 60px rgba(242,111,124,.18)}
 .av{position:absolute;left:50%;top:50%;width:368px;height:368px;margin:-184px 0 0 -184px;border-radius:50%;overflow:hidden;background:#fbf5df}
 .av img{width:100%;height:100%;display:block}
-.glint{position:absolute;left:44%;top:29%;width:31%;height:17%;border-radius:22%;background:linear-gradient(100deg,transparent 38%,rgba(255,255,255,.8) 50%,transparent 62%) no-repeat;background-size:300% 100%;background-position:120% 0;mix-blend-mode:screen;animation:glint 4s ease-in-out infinite}
-.w{position:absolute;left:calc(72px + 368px*.76);top:calc(72px + 368px*.52);width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:2px solid #f26f7c;opacity:0;animation:wave 2s cubic-bezier(.2,.55,.3,1) infinite}
-.w.b{border-color:#32e3d8;animation-delay:-1s}
+/* soft light across the two lenses only */
+.glint{position:absolute;inset:0;background:linear-gradient(112deg,transparent 32%,rgba(255,255,255,.6) 50%,transparent 68%) no-repeat;background-size:320% 100%;background-position:85% 0;mix-blend-mode:screen;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Crect x='48.75' y='34.25' width='9.5' height='8.75' rx='1.6' fill='black'/%3E%3Crect x='61.5' y='33.75' width='6.75' height='8.0' rx='1.6' fill='black'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Crect x='48.75' y='34.25' width='9.5' height='8.75' rx='1.6' fill='black'/%3E%3Crect x='61.5' y='33.75' width='6.75' height='8.0' rx='1.6' fill='black'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;animation:glint 6s cubic-bezier(.4,0,.6,1) infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
-@keyframes glint{0%,30%{background-position:120% 0}48%,100%{background-position:-20% 0}}
-@keyframes wave{0%{transform:translate(0,0) scale(.35);opacity:0}12%{opacity:.9}100%{transform:translate(118px,-8px) scale(1.9);opacity:0}}
-.still .ring,.still .glint,.still .w{animation:none}.still .w{display:none}
-</style></head><body><div class="c" id="c"><div class="track"></div><div class="ring"></div><div class="av"><img src="profile.jpg"><span class="glint"></span></div><span class="w"></span><span class="w b"></span></div></body></html>
+@keyframes glint{0%,15%{background-position:85% 0}42%,100%{background-position:15% 0}}
+.still .ring,.still .glint{animation:none}.still .glint{display:none}
+</style></head><body><div class="c" id="c"><div class="track"></div><div class="ring"></div><div class="av"><img src="profile.jpg"><span class="glint"></span></div></div></body></html>
