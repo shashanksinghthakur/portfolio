@@ -55,7 +55,7 @@ async def main():
         # reduced motion
         ctx = await b.new_context(viewport={"width":1440,"height":900}, reduced_motion="reduce")
         pg = await ctx.new_page(); await pg.goto(BASE+"index.html"); await pg.wait_for_timeout(300)
-        print("reduced:", await pg.evaluate("[document.documentElement.className, getComputedStyle(document.getElementById('pf-intro')).display, getComputedStyle(document.querySelector('.pf-ring')).animationName]"))
+        print("reduced:", await pg.evaluate("[document.documentElement.className, getComputedStyle(document.getElementById('pf-intro')).display, getComputedStyle(document.querySelector('.pf-ring')).animationName, getComputedStyle(document.querySelector('.pf-glint')).display, getComputedStyle(document.querySelector('.pf-ring')).backgroundImage.slice(0,30)]"))
         await pg.screenshot(path=f"{OUT}desktop-reduced-motion-nav.png", clip={"x":0,"y":0,"width":720,"height":120})
         await b.close()
     srv.terminate()

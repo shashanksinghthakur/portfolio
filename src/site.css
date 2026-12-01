@@ -69,7 +69,8 @@ html.pf-intro-on .brand-mark{animation:pfiMark .2s ease 1.32s both}
 @keyframes pfiBg{to{background-color:transparent;visibility:hidden}}
 @keyframes pfiMark{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){
-  .brand-mark .pf-ring,.brand-mark .pf-glint{position:absolute;inset:2px;border-radius:50%;z-index:2;pointer-events:none;background:linear-gradient(112deg,transparent 32%,rgba(255,255,255,.6) 50%,transparent 68%) no-repeat;background-size:320% 100%;background-position:85% 0;mix-blend-mode:screen;-webkit-mask:var(--lens) 0 0/100% 100% no-repeat;mask:var(--lens) 0 0/100% 100% no-repeat;animation:pfGlintIdle 16s ease-in-out 5s infinite}
+  .brand-mark .pf-ring,.brand-mark .pf-glint{animation:none!important}
+  .brand-mark .pf-glint{display:none}
   html.pf-intro-on .pf-intro{display:none}
   html.pf-intro-on .brand-mark{animation:none}
 }
