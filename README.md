@@ -34,3 +34,14 @@ Point a CNAME record for host `portfolio` on `wolfitis.xyz` at `shashanksinghtha
 
 PostHog (US cloud) is loaded on every page by `src/build.py` (`POSTHOG_SNIPPET`): pageviews, page leave (time on page and scroll depth), autocapture clicks, heatmaps and session replay with inputs masked. `src/analytics.js` adds a few named events: `brand_card_clicked`, `highlight_section_viewed`, `carousel_slide_viewed`, `video_played`, `outbound_x_click` and `filter_used`. The key is PostHog's public client-side project key. Analytics only loads over http(s), so a local `file://` copy makes no network calls.
 
+
+## Profile mark and intro
+
+The nav logo is the profile picture (`icons/pfp-256.jpg`) inside a slowly turning palette ring, with a faint ripple leaving the smoke ring now and then. The first full page load in a 30-minute window plays a short intro (about 1.5s): the ring draws around the picture, three rings drift out of the smoke ring, a glint crosses the glasses, and the picture flies into the nav. It's CSS only, doesn't block clicks, and is skipped for reduced-motion users and repeat loads.
+
+Standalone copies for Gmail, signatures and socials are in `brand/avatar/`:
+- `avatar-still-512.png`, `avatar-still-512.jpg`, `avatar-still-256.png` and `avatar-still-1024.png` are stills. Use one as the Gmail profile photo, because Gmail profile photos don't animate.
+- `avatar-loop-256.gif` and `avatar-loop-512.gif` are 4s seamless loops. The 256 GIF suits an email signature.
+- `avatar-loop-512.mp4` and `avatar-loop-512.webm` are the same loop as video.
+
+To re-render them, see `src/avatar/` (`loop.html` and `render.py`; needs Playwright, Chrome and ffmpeg).
