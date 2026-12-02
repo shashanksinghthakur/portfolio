@@ -86,9 +86,12 @@ setTimeout(function(){var o=document.getElementById("pf-intro");if(o)o.remove();
       </button>
       <div class="company-menu" id="company-menu" role="listbox" hidden></div>
     </div>
-    <a class="nav-link" id="profile-link" href="#" target="_blank" rel="noopener">
-      <svg class="ico"><use href="#i-x"/></svg><span id="profile-handle"></span>
-    </a>
+    <div class="nav-end">
+      <a class="nav-link" id="profile-link" href="#" target="_blank" rel="noopener">
+        <svg class="ico"><use href="#i-x"/></svg><span id="profile-handle"></span>
+      </a>
+      <button type="button" class="nav-contact" id="contact-open">Contact me</button>
+    </div>
   </div>
   <nav class="tabs-row container" aria-label="Campaigns">
     <div class="tabs" id="tabs" role="tablist"></div>
@@ -173,5 +176,6 @@ setTimeout(function(){var o=document.getElementById("pf-intro");if(o)o.remove();
 
 <script src="data/covalent.js"></script>
 <script src="js/app.js"></script>
+<script src="js/contact.js" defer></script>
 </body>
 </html>

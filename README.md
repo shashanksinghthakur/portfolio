@@ -45,3 +45,12 @@ Standalone copies for Gmail, signatures and socials are in `brand/avatar/`:
 - `avatar-loop-512.mp4` and `avatar-loop-512.webm` are the same loop as video.
 
 To re-render them, see `src/avatar/` (`loop.html` and `render.py`; needs Playwright, Chrome and ffmpeg).
+
+
+## Contact me
+
+Every page has a Contact me button at the right of the nav. It opens a slide-over (full-width on small screens) rather than a new page.
+
+The form asks for a name, designation, project and link, 30–90 day targets, an optional one-liner, email (required), and optional X and Telegram handles. Continue opens an inline Calendly embed for https://calendly.com/shashank22sst/30min, with name, email, and a short summary of the answers pre-filled into the "Please share anything that will help prepare for our meeting" question. Answers stay in sessionStorage so the panel can be reopened and edited.
+
+If the newsletter box is left ticked (it is on by default), the browser submits the email to Value Exchange (https://thevalueexchange.substack.com) the same way Substack's public embed does. Substack sends its own confirmation email.

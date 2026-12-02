@@ -572,6 +572,7 @@ def main():
     shutil.copy(SRC / "site.css", OUT / "css" / "site.css")
     shutil.copy(SRC / "app.js", OUT / "js" / "app.js")
     shutil.copy(SRC / "landing.js", OUT / "js" / "landing.js")
+    shutil.copy(SRC / "contact.js", OUT / "js" / "contact.js")
     for f in (SRC / "fonts").iterdir():
         shutil.copy(f, OUT / "fonts" / f.name)
 

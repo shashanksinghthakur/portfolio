@@ -81,6 +81,12 @@
     cap("carousel_slide_viewed", { post_id: d.id, index: d.index, campaign: d.campaign, how: d.how });
   });
 
+
+  document.addEventListener("pf:contact", function (e) {
+    var ev = e.detail && e.detail.event;
+    if (ev === "contact_open" || ev === "contact_continue" || ev === "contact_booked") cap(ev);
+  });
+
   // highlight sections seen (once per page view, when the section reaches the upper 60% of the screen)
   if ("IntersectionObserver" in window) {
     var seen = {};
